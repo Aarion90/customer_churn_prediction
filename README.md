@@ -1,4 +1,4 @@
-# Machine Learning & NLP Project
+# Customer Churn Prediction
 
 **Team:** Angelos Stavrakoglou ([@Aarion90](https://github.com/Aarion90)) · Dimitrios Arvanitis ([@ArvanitisD](https://github.com/ArvanitisD))
 
@@ -6,12 +6,14 @@ Big Blue Data Academy · AI Engineering bootcamp · GitHub Project 1: Machine Le
 
 ## Project description
 
-_What problem we solve, which dataset we use (source + link) and why. To be completed._
+Use historical customer data to predict which customers are likely to leave a service (Finance/Telecom). Binary classification: 1 = the customer left (churn), 0 = stayed (Supervised Learning: Classification).
+
+**Dataset:** [Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d) (IBM sample data, also on [Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)): 7,043 customers, 21 columns, target `Churn` (Yes/No).
 
 ## Repository structure
 
 ```
-ml_nlp_project/
+customer_churn_prediction/
 ├── data/                 # Raw and processed data (large files are git-ignored)
 │   ├── raw/              # Original, untouched data
 │   └── processed/        # Cleaned data produced by src/preprocess.py
@@ -31,8 +33,8 @@ ml_nlp_project/
 ## Setup
 
 ```bash
-git clone git@github.com:Aarion90/ml_nlp_project.git
-cd ml_nlp_project
+git clone https://github.com/Aarion90/customer_churn_prediction.git
+cd customer_churn_prediction
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
