@@ -19,7 +19,8 @@ customer_churn_prediction/
 │   └── processed/
 ├── notebooks/
 │   ├── 01_eda.ipynb              # EDA and preprocessing: correlations, encoding, train/test split, scaling
-│   └── 02_neural_network.ipynb   # PyTorch neural network
+│   ├── 02_neural_network.ipynb   # PyTorch neural network (training)
+│   └── 03_evaluation.ipynb       # evaluation: confusion matrix, classification report, ROC/AUC
 ├── models/                       # saved models (not pushed to GitHub)
 ├── documentation/
 │   └── pipeline.md               # pipeline flowchart
@@ -43,6 +44,7 @@ Put the dataset in `data/raw/telco_customer_churn.csv` (it is not pushed to GitH
 
 1. `notebooks/01_eda.ipynb`: exploratory data analysis and preprocessing (creates `X_train`, `X_test`, `y_train`, `y_test`).
 2. `notebooks/02_neural_network.ipynb`: runs `01_eda.ipynb` with `%run` and trains the neural network.
+3. `notebooks/03_evaluation.ipynb`: runs `02_neural_network.ipynb` with `%run` and evaluates the network on the test set.
 
 ## Preprocessing
 
