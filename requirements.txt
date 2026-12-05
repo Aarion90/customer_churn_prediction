@@ -1,25 +1,8 @@
-# Data
 pandas
 numpy
-
-# Machine learning
 scikit-learn
-joblib
-
-# NLP
-nltk
-
-# Visualization
 matplotlib
 seaborn
-
-# Notebooks
+torch
 jupyter
 ipykernel
-
-# Deep learning (neural network in 03_model)
-torch
-
-# Transformers (uncomment if the project needs them)
-# transformers
-# datasets
