@@ -1,0 +1,23 @@
+# Data
+pandas
+numpy
+
+# Machine learning
+scikit-learn
+joblib
+
+# NLP
+nltk
+
+# Visualization
+matplotlib
+seaborn
+
+# Notebooks
+jupyter
+ipykernel
+
+# Deep learning / transformers (uncomment if the project needs them)
+# torch
+# transformers
+# datasets

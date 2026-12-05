@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------
+# Project specific
+# ---------------------------------------------------------------
+# Data: keep the folder structure on GitHub, not the (large) files
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+
+# Models: large binary files stay local
+models/*
+!models/.gitkeep
+
+# OS / editors
+.DS_Store
+.vscode/
+
+# Files downloaded with notebooks/00_github_tools.ipynb (cell 4)
+downloaded/
