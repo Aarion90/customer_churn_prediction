@@ -14,19 +14,16 @@ Use historical customer data to predict which customers are likely to leave a se
 
 ```
 customer_churn_prediction/
-├── data/                 # Raw and processed data (large files are git-ignored)
-│   ├── raw/              # Original, untouched data
-│   └── processed/        # Cleaned data produced by src/preprocess.py
-├── notebooks/            # Jupyter notebooks for EDA and experimentation
-│   ├── 00_github_tools.ipynb   # git helpers: status, pull, push, branches, pull requests
-│   └── 01_eda.ipynb            # exploratory data analysis
-├── src/                  # Modular Python scripts for the final pipeline
-│   ├── preprocess.py     # Text cleaning / feature engineering
-│   ├── train.py          # Model training and saving
-│   └── evaluate.py       # Metrics and visualization
-├── models/               # Saved model files (.pkl, .h5, ...) — git-ignored
-├── documentation/        # Flowcharts and model architecture diagrams
-├── requirements.txt      # Python libraries
+├── data/
+│   ├── raw/                      # telco_customer_churn.csv (not pushed to GitHub)
+│   └── processed/
+├── notebooks/
+│   ├── 01_eda.ipynb              # EDA and preprocessing: correlations, encoding, train/test split, scaling
+│   └── 02_neural_network.ipynb   # PyTorch neural network
+├── models/                       # saved models (not pushed to GitHub)
+├── documentation/
+│   └── pipeline.md               # pipeline flowchart
+├── requirements.txt
 └── README.md
 ```
 
@@ -40,34 +37,24 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Put the dataset in `data/raw/` (it is not pushed to GitHub).
+Put the dataset in `data/raw/telco_customer_churn.csv` (it is not pushed to GitHub).
 
-## How to run the pipeline
+## How to run
 
-```bash
-python src/preprocess.py --input data/raw/<file>.csv --text-col text --label-col label
-python src/train.py
-python src/evaluate.py
-```
+1. `notebooks/01_eda.ipynb`: exploratory data analysis and preprocessing (creates `X_train`, `X_test`, `y_train`, `y_test`).
+2. `notebooks/02_neural_network.ipynb`: runs `01_eda.ipynb` with `%run` and trains the neural network.
 
-- `preprocess.py` → `data/processed/processed.csv`
-- `train.py` → `models/model.pkl` + `data/processed/test.csv`
-- `evaluate.py` → printed metrics, `models/metrics.json`, `documentation/confusion_matrix.png`
+## Preprocessing
 
-## Team workflow
+- Features: `InternetService`, `OnlineSecurity`, `TechSupport`, `MonthlyCharges` (chosen from the correlation analysis of the services).
+- Encoding: Yes/No columns to 1/0 (`No internet service` = 0), one-hot encoding for `InternetService`.
+- Split: 80% train / 20% test, stratified (26.5% churn in both).
+- Scaling: `StandardScaler` on `MonthlyCharges` (fit on train only).
 
-1. `git pull` before you start working.
-2. One branch per task: `git checkout -b feature/<task>`.
-3. Small, clear commits, then `git push -u origin feature/<task>`.
-4. Open a Pull Request to `main`; the other teammate reviews and merges.
-5. Never commit large data or model files (see `.gitignore`).
+## Model
 
-## Results
+**Neural network (PyTorch)**, as in the Big Blue neural networks module:
 
-| Model | Accuracy | F1 (macro) | Notes |
-|---|---|---|---|
-| TF-IDF + Logistic Regression (baseline) | – | – | |
-
-## Conclusions
-
-_To be completed._
+- 6 inputs → 270 hidden units (ReLU, dropout 0.1) → 1 output with sigmoid (probability that the customer churns).
+- Loss: `BCELoss` (binary classification) · optimizer: Adam (lr = 0.001) · batch size 32 · 100 epochs.
+- Why: the network learns non-linear combinations of the features (e.g. Fiber optic without TechSupport) and gives a churn probability for every customer.

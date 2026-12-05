@@ -17,7 +17,9 @@ seaborn
 jupyter
 ipykernel
 
-# Deep learning / transformers (uncomment if the project needs them)
-# torch
+# Deep learning (neural network in 03_model)
+torch
+
+# Transformers (uncomment if the project needs them)
 # transformers
 # datasets

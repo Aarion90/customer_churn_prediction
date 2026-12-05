@@ -2,14 +2,6 @@
 
 ```mermaid
 flowchart LR
-    A[data/raw/*.csv] --> B[src/preprocess.py<br/>clean text]
-    B --> C[data/processed/processed.csv]
-    C --> D[src/train.py<br/>TF-IDF + model]
-    D --> E[models/model.pkl]
-    D --> F[data/processed/test.csv]
-    E --> G[src/evaluate.py<br/>metrics + plots]
-    F --> G
-    G --> H[documentation/confusion_matrix.png<br/>models/metrics.json]
+    A[data/raw/telco_customer_churn.csv] --> B[01_eda<br/>correlations, encoding, split, scaling]
+    B --> C[02_neural_network<br/>PyTorch Net]
 ```
-
-Add model architecture diagrams and other flowcharts in this folder.

@@ -238,5 +238,8 @@ models/*
 .DS_Store
 .vscode/
 
-# Files downloaded with notebooks/00_github_tools.ipynb (cell 4)
+# Local git helper notebook (stays on each computer, not on GitHub)
+tools/
+
+# Files downloaded with tools/00_github_tools.ipynb (cell 4)
 downloaded/
