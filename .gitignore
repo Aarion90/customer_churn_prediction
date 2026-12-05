@@ -234,6 +234,7 @@ data/processed/*
 # Models: large binary files stay local
 models/*
 !models/.gitkeep
+!models/*.ipynb
 
 # OS / editors
 .DS_Store

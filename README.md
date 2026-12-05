@@ -19,9 +19,12 @@ customer_churn_prediction/
 │   └── processed/
 ├── notebooks/
 │   ├── 01_eda.ipynb              # EDA and preprocessing: correlations, encoding, train/test split, scaling
+│   ├── model1.ipynb              # Linear Regression and Random Forest
 │   ├── 02_neural_network.ipynb   # PyTorch neural network (training)
-│   └── 03_evaluation.ipynb       # evaluation: confusion matrix, classification report, ROC/AUC
-├── models/                       # saved models (not pushed to GitHub)
+│   └── 03_evaluation.ipynb       # evaluation of the 3 models: confusion matrix, classification report, ROC/AUC
+├── models/
+│   ├── model1.ipynb              # Linear Regression only
+│   └── model1_evaluation.ipynb   # evaluation of the Linear Regression
 ├── documentation/
 │   └── pipeline.md               # pipeline flowchart
 ├── requirements.txt
@@ -43,8 +46,9 @@ The dataset is included in `data/raw/telco_customer_churn.csv`.
 ## How to run
 
 1. `notebooks/01_eda.ipynb`: exploratory data analysis and preprocessing (creates `X_train`, `X_test`, `y_train`, `y_test`).
-2. `notebooks/02_neural_network.ipynb`: runs `01_eda.ipynb` with `%run` and trains the neural network.
-3. `notebooks/03_evaluation.ipynb`: runs `02_neural_network.ipynb` with `%run` and evaluates the network on the test set.
+2. `notebooks/model1.ipynb`: Linear Regression and Random Forest.
+3. `notebooks/02_neural_network.ipynb`: trains the neural network.
+4. `notebooks/03_evaluation.ipynb`: runs `model1.ipynb` and `02_neural_network.ipynb` with `%run` and evaluates the 3 models on the test set.
 
 ## Preprocessing
 
@@ -53,10 +57,7 @@ The dataset is included in `data/raw/telco_customer_churn.csv`.
 - Split: 80% train / 20% test, stratified (26.5% churn in both).
 - Scaling: `StandardScaler` on `MonthlyCharges` (fit on train only).
 
-## Model
+## Models
 
-**Neural network (PyTorch)**, as in the Big Blue neural networks module:
-
-- 6 inputs → 270 hidden units (ReLU, dropout 0.1) → 1 output with sigmoid (probability that the customer churns).
-- Loss: `BCELoss` (binary classification) · optimizer: Adam (lr = 0.001) · batch size 32 · 100 epochs.
-- Why: the network learns non-linear combinations of the features (e.g. Fiber optic without TechSupport) and gives a churn probability for every customer.
+- **Linear Regression** and **Random Forest** (`n_estimators=200`, `max_depth=6`, `class_weight='balanced'`) in `model1.ipynb`.
+- **Neural network (PyTorch)**, as in the Big Blue neural networks module: 6 inputs → 270 hidden units (ReLU, dropout 0.1) → 1 output with sigmoid (probability that the customer churns). Loss: `BCELoss` · optimizer: Adam (lr = 0.001) · batch size 32 · 100 epochs.
