@@ -1,6 +1,6 @@
 # Machine Learning & NLP Project
 
-**Team:** Angelos Stavrakoglou · _teammate (add your name)_
+**Team:** Angelos Stavrakoglou ([@Aarion90](https://github.com/Aarion90)) · Dimitrios Arvanitis ([@ArvanitisD](https://github.com/ArvanitisD))
 
 Big Blue Data Academy · AI Engineering bootcamp · GitHub Project 1: Machine Learning & NLP
 
