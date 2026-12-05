@@ -15,7 +15,7 @@ Use historical customer data to predict which customers are likely to leave a se
 ```
 customer_churn_prediction/
 ├── data/
-│   ├── raw/                      # telco_customer_churn.csv (not pushed to GitHub)
+│   ├── raw/                      # telco_customer_churn.csv (IBM Telco Customer Churn dataset)
 │   └── processed/
 ├── notebooks/
 │   ├── 01_eda.ipynb              # EDA and preprocessing: correlations, encoding, train/test split, scaling
@@ -38,7 +38,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Put the dataset in `data/raw/telco_customer_churn.csv` (it is not pushed to GitHub).
+The dataset is included in `data/raw/telco_customer_churn.csv`.
 
 ## How to run
 

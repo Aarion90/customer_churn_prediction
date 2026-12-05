@@ -229,6 +229,7 @@ __marimo__/
 data/raw/*
 data/processed/*
 !data/**/.gitkeep
+!data/raw/telco_customer_churn.csv
 
 # Models: large binary files stay local
 models/*
